@@ -14,13 +14,6 @@ export const profile = {
   x: "",
 }
 
-export const stats = [
-  { value: 2500, suffix: "+", label: "GitHub stars across my open source" },
-  { value: 1175, suffix: "", label: "stars on Blink, my desktop media client" },
-  { value: 20, suffix: "+", label: "public projects shipped since 2019" },
-  { value: 3, suffix: "", label: "hackathons & workshops in 2026" },
-]
-
 export type Project = {
   name: string
   blurb: string
@@ -29,8 +22,8 @@ export type Project = {
   tags: string[]
   repo: string
   live?: string
-  /** "featured" spans the full row, "wide" spans half of it. */
-  size?: "featured" | "wide"
+  year: string
+  featured?: boolean
 }
 
 export const projects: Project[] = [
@@ -42,10 +35,12 @@ export const projects: Project[] = [
     stars: 1175,
     tags: ["Tauri", "React", "TypeScript", "Rust"],
     repo: "https://github.com/prayag17/Blink",
-    size: "featured",
+    featured: true,
+    year: "2022",
   },
   {
     name: "JellySkin",
+    year: "2020",
     blurb: "Theme for Jellyfin web",
     description:
       "A vibrant, minimal and admittedly over-engineered CSS theme with custom icons. One @import line restyles a whole server, and it ships through npm and jsDelivr.",
@@ -53,19 +48,19 @@ export const projects: Project[] = [
     tags: ["SCSS", "CSS", "npm"],
     repo: "https://github.com/prayag17/JellySkin",
     live: "https://prayag17.github.io/JellySkin",
-    size: "wide",
   },
   {
     name: "TierwiseAgents",
+    year: "2026",
     blurb: "Claude Code plugin",
     description:
       "Routes each piece of development work to the cheapest model tier that can do it well: a top model plans, mid models build and review, small models do chores, and a script gates every push.",
     tags: ["Python", "AI agents", "Claude Code"],
     repo: "https://github.com/prayag17/TierwiseAgents",
-    size: "wide",
   },
   {
     name: "Ledgerline",
+    year: "2026",
     blurb: "Payments on a double-entry ledger",
     description:
       "Idempotent transfers, a transactional outbox for signed webhooks, risk checks under row locks and a nightly reconciliation job, with Postgres enforcing the invariants itself.",
@@ -74,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     name: "JellyFlix",
+    year: "2020",
     blurb: "Netflix-style Jellyfin",
     description: "Jellyfin, but it looks, feels and smells like Netflix. A full visual rework in pure CSS.",
     stars: 303,
@@ -83,6 +79,7 @@ export const projects: Project[] = [
   },
   {
     name: "MastersTrack",
+    year: "2026",
     blurb: "Local-first application planner",
     description:
       "A privacy-first tracker for Masters applications. Everything runs locally: Next.js, Postgres, a Playwright scraper and a local LLM through Ollama.",
@@ -130,4 +127,11 @@ export const timeline = [
   { date: "Nov 2020", title: "JellyFlix", body: "Jellyfin, reimagined as Netflix, in pure CSS." },
   { date: "Sep 2020", title: "JellySkin", body: "The theme that started it all, now past a thousand stars." },
   { date: "2019", title: "Hello, world", body: "First repository on GitHub." },
+]
+
+export const tools = [
+  { group: "Languages", items: ["TypeScript", "Python", "Rust", "Java", "SCSS"] },
+  { group: "Interfaces", items: ["React", "Next.js", "Tauri", "Tailwind CSS", "shadcn/ui"] },
+  { group: "Backend & data", items: ["Node.js", "Fastify", "FastAPI", "PostgreSQL", "Prisma"] },
+  { group: "Also", items: ["Claude Code", "Ollama", "Docker", "Linux", "Jellyfin"] },
 ]

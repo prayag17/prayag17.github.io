@@ -2,93 +2,111 @@ import { motion } from "motion/react"
 import { ArrowDownIcon } from "lucide-react"
 import { SiGithub } from "react-icons/si"
 import BlurText from "@/components/reactbits/BlurText"
+import CountUp from "@/components/reactbits/CountUp"
 import Dither from "@/components/reactbits/Dither"
 import Magnet from "@/components/reactbits/Magnet"
-import ShinyText from "@/components/reactbits/ShinyText"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
 import { profile } from "@/data/site"
-import { DitherFade } from "./dither-fade"
+import { MIST_PALETTE } from "./mist"
 import { PhotoFrame } from "./photo-frame"
 
+
 const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 14 },
   animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { delay, duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
 })
 
 export function Hero({ ready }: { ready: boolean }) {
   return (
     <section id="top" className="relative isolate overflow-hidden">
-      {/* Background: a slow dithered wave, faded out toward the text. */}
-      <div className="absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(120%_90%_at_85%_20%,#000_20%,transparent_75%)]">
+      {/* Fog: a slow dithered wave rising from the bottom, drawn over the portrait's lower half. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[30%] md:h-[58%] [mask-image:linear-gradient(to_top,#000_35%,transparent)]">
         <Dither
           ditherMode="bayer"
-          palette={["#0a0a09", "#151413", "#201f1d", "#2d2b28"]}
-          pixelSize={2}
-          waveSpeed={0.025}
-          waveFrequency={2.6}
-          waveAmplitude={0.28}
-          mouseRadius={0.35}
-          mouseEffect="erase"
+          palette={MIST_PALETTE}
+          pixelSize={3}
+          waveSpeed={0.035}
+          waveFrequency={2.2}
+          waveAmplitude={0.34}
+          enableMouseInteraction={false}
           intro={false}
         />
       </div>
-      <DitherFade cell={6} className="absolute inset-x-0 bottom-0 -z-10 h-48" />
 
-      <div className="mx-auto grid min-h-svh max-w-6xl items-center gap-14 px-6 pt-32 pb-24 sm:px-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10 lg:pt-28">
+      <div className="relative mx-auto grid min-h-svh max-w-6xl grid-cols-1 items-end gap-x-10 px-6 pt-28 sm:px-10 md:grid-cols-12">
         {ready && (
           <>
-            <div className="flex flex-col items-start gap-8">
-              <motion.div {...rise(0.1)}>
-                <Badge variant="outline" className="gap-2 bg-background/60 backdrop-blur-md">
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-brand" />
-                  </span>
-                  {profile.role}
-                </Badge>
-              </motion.div>
+            <div className="relative z-20 flex flex-col gap-8 pb-16 md:col-span-7 md:pb-24">
+              <motion.p {...rise(0.15)} className="text-sm text-muted-foreground">
+                Prayag — student developer, writing open source since 2019
+              </motion.p>
 
-              <h1 className="text-[clamp(2.5rem,5.4vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance">
-                <BlurText text="Hi, I'm Prayag." delay={90} animateBy="words" direction="bottom" trigger="load" className="text-muted-foreground" />
-                <BlurText text="I build software people love to use." delay={70} animateBy="words" direction="bottom" trigger="load" />
+              <h1 className="sr-only">
+                Prayag builds media apps, developer tools and the occasional payments ledger.
               </h1>
+              <div aria-hidden className="text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[1.08] font-medium tracking-[-0.03em] text-pretty">
+                <BlurText text="I build media apps, developer tools" delay={60} trigger="load" direction="bottom" distance={20} />
+                <BlurText
+                  text="and the occasional payments ledger."
+                  delay={60}
+                  trigger="load"
+                  direction="bottom"
+                  distance={20}
+                  className="text-muted-foreground"
+                />
+              </div>
 
-              <motion.p {...rise(0.9)} className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-                I made{" "}
+              <motion.p {...rise(0.8)} className="max-w-lg leading-relaxed text-pretty text-muted-foreground">
+                Best known for{" "}
                 <a href="https://github.com/prayag17/Blink" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-brand">
                   Blink
-                </a>
-                , a desktop Jellyfin client, and{" "}
+                </a>{" "}
+                and{" "}
                 <a href="https://github.com/prayag17/JellySkin" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-brand">
                   JellySkin
                 </a>
-                , a theme running on Jellyfin servers around the world. Lately I&apos;m building AI agent tooling, payment
-                systems and anything that deserves a careful, fast interface.
+                , two corners of the Jellyfin world. These days I&apos;m into agent tooling and getting the boring parts of
+                systems exactly right.
               </motion.p>
 
-              <motion.div {...rise(1.1)} className="flex flex-wrap items-center gap-3">
-                <Magnet padding={60} magnetStrength={4}>
+              <motion.div {...rise(1)} className="flex flex-wrap items-center gap-2">
+                <Magnet padding={50} magnetStrength={4}>
                   <Button size="lg" nativeButton={false} render={<a href="#work" />} className="h-11 px-5">
-                    <ShinyText text="See my work" color="var(--primary-foreground)" shineColor="#8a8173" speed={3} />
+                    Selected work
                     <ArrowDownIcon data-icon="inline-end" />
                   </Button>
                 </Magnet>
-                <Button
-                  size="lg"
-                  variant="ghost"
-                  nativeButton={false}
-                  render={<a href={profile.github} target="_blank" rel="noreferrer" />}
-                  className="h-11 px-4"
-                >
+                <Button size="lg" variant="ghost" nativeButton={false} render={<a href={profile.github} target="_blank" rel="noreferrer" />} className="h-11 px-4">
                   <SiGithub data-icon="inline-start" />
-                  GitHub
+                  @{profile.githubHandle}
                 </Button>
               </motion.div>
+
+              <motion.dl {...rise(1.2)} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <div className="flex items-baseline gap-1.5">
+                  <dd className="font-medium text-foreground tabular-nums">
+                    <CountUp to={2500} separator="," duration={2} trigger="load" delay={1.2} />+
+                  </dd>
+                  <dt className="text-muted-foreground">stars on GitHub</dt>
+                </div>
+                <Separator orientation="vertical" className="h-4" />
+                <div className="flex items-baseline gap-1.5">
+                  <dd className="font-medium text-foreground">20+</dd>
+                  <dt className="text-muted-foreground">public projects</dt>
+                </div>
+                <Separator orientation="vertical" className="hidden h-4 sm:block" />
+                <div className="flex items-baseline gap-1.5">
+                  <dt className="text-muted-foreground">Now:</dt>
+                  <dd className="font-medium text-foreground">TierwiseAgents</dd>
+                </div>
+              </motion.dl>
             </div>
 
-            <PhotoFrame />
+            <div className="relative z-0 self-end md:col-span-5">
+              <PhotoFrame />
+            </div>
           </>
         )}
       </div>

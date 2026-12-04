@@ -23,5 +23,5 @@ In the repo settings, set **Pages → Source** to **GitHub Actions** once.
 
 ## Credits
 
-- Signature logo: glyph outlines from Pinyon Script (SIL OFL 1.1), drawn with Motion.
+- Signature logo: single-stroke letterforms from EMS Allure (SIL OFL 1.1, Evil Mad Scientist), smoothed and written out with Motion.
 - `src/components/reactbits/`: components from React Bits (MIT + Commons Clause).

@@ -1,16 +1,15 @@
-import { motion } from "motion/react"
-import { ArrowUpIcon, MailIcon } from "lucide-react"
+import { useRef } from "react"
+import { useInView } from "motion/react"
+import { ArrowUpIcon, ArrowUpRightIcon, MailIcon } from "lucide-react"
 import { FaLinkedin } from "react-icons/fa6"
 import { SiGithub, SiX } from "react-icons/si"
 import ClickSpark from "@/components/reactbits/ClickSpark"
 import Dither from "@/components/reactbits/Dither"
-import Magnet from "@/components/reactbits/Magnet"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { profile } from "@/data/site"
-import { DitherFade } from "./dither-fade"
+import { MIST_PALETTE } from "./mist"
 import { Logo } from "./logo"
-import { reveal } from "./section"
 
 const links = [
   { label: "GitHub", href: profile.github, icon: SiGithub },
@@ -20,69 +19,70 @@ const links = [
 ].filter(Boolean) as { label: string; href: string; icon: React.ComponentType }[]
 
 export function Contact() {
+  const signRef = useRef<HTMLDivElement>(null)
+  const inView = useInView(signRef, { once: true, margin: "-15% 0px" })
+
   return (
-    <section id="contact" className="relative isolate mt-12 overflow-hidden">
-      <div className="absolute inset-0 -z-10 opacity-50 [mask-image:radial-gradient(90%_80%_at_50%_100%,#000_25%,transparent_75%)]">
+    <section id="contact" className="relative isolate mt-10 overflow-hidden">
+      {/* The fog returns at the bottom of the page. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%] [mask-image:linear-gradient(to_top,#000_30%,transparent)]">
         <Dither
           ditherMode="bayer"
-          palette={["#0a0a09", "#151413", "#201f1d", "#2d2b28"]}
-          pixelSize={2}
-          waveSpeed={0.02}
+          palette={MIST_PALETTE}
+          pixelSize={3}
+          waveSpeed={0.03}
           waveFrequency={2}
-          waveAmplitude={0.3}
-          mouseEffect="ripple"
+          waveAmplitude={0.32}
+          enableMouseInteraction={false}
           intro={false}
         />
       </div>
-      <DitherFade direction="up" cell={6} className="absolute inset-x-0 top-0 -z-10 h-40" />
 
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 pt-32 pb-16 text-center sm:px-10 sm:pt-40">
-        <motion.div {...reveal} className="flex flex-col items-center gap-6">
-          <span className="text-xs tracking-[0.22em] text-muted-foreground uppercase">
-            <span className="text-brand">05</span>&nbsp;&nbsp;Contact
-          </span>
-          <h2 className="max-w-3xl text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance">
-            Have an idea worth building? Let&apos;s talk.
-          </h2>
-          <p className="max-w-lg text-pretty text-muted-foreground">
-            I&apos;m always up for interesting projects, internships and open-source collaborations.
-          </p>
-        </motion.div>
-
-        <motion.div {...reveal} className="flex flex-wrap items-center justify-center gap-3">
-          <ClickSpark sparkColor="#e9c48a" sparkCount={10} sparkRadius={28}>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {links.map(({ label, href, icon: Icon }, i) => (
-                <Magnet key={label} padding={40} magnetStrength={5}>
-                  <Button
-                    size="lg"
-                    variant={i === 0 ? "default" : "outline"}
-                    nativeButton={false}
-                    render={<a href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" />}
-                    className="h-11 px-5"
-                  >
-                    <Icon data-icon="inline-start" />
-                    {label}
-                  </Button>
-                </Magnet>
-              ))}
-            </div>
-          </ClickSpark>
-        </motion.div>
-
-        <div className="mt-24 flex w-full flex-col gap-8">
-          <Separator />
-          <footer className="flex flex-col items-center justify-between gap-6 pb-24 text-sm text-muted-foreground sm:flex-row">
-            <div className="w-24 text-foreground">
-              <Logo draw={false} />
-            </div>
-            <p>© {new Date().getFullYear()} Prayag. Designed and built by hand.</p>
-            <Button variant="ghost" size="sm" nativeButton={false} render={<a href="#top" />}>
-              Back to top
-              <ArrowUpIcon data-icon="inline-end" />
-            </Button>
-          </footer>
+      <div className="mx-auto flex max-w-6xl flex-col px-6 pt-20 sm:px-10 md:pt-28">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-10">
+          <h2 className="text-sm font-medium md:col-span-3">Contact</h2>
+          <div className="flex flex-col gap-6 md:col-span-9">
+            <p className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
+              <span className="text-foreground">Say hello.</span> I&apos;m open to internships, interesting problems
+              and open-source collaborations.
+            </p>
+            <ClickSpark sparkColor={["#a8decf", "#65d2d2", "#5db2cc"]} sparkCount={9} sparkRadius={26}>
+              <ul className="flex flex-wrap gap-2">
+                {links.map(({ label, href, icon: Icon }, i) => (
+                  <li key={label}>
+                    <Button
+                      variant={i === 0 ? "default" : "outline"}
+                      size="lg"
+                      nativeButton={false}
+                      render={<a href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" />}
+                      className="h-11 px-5"
+                    >
+                      <Icon data-icon="inline-start" />
+                      {label}
+                      <ArrowUpRightIcon data-icon="inline-end" />
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </ClickSpark>
+          </div>
         </div>
+
+        {/* The sign-off: the signature writes itself, large, when you reach it. */}
+        <div ref={signRef} className="mx-auto mt-24 w-full max-w-3xl md:mt-32">
+          {inView && <Logo draw duration={2.6} weight={52} gradient />}
+          {!inView && <div className="aspect-[3044/1198]" />}
+        </div>
+
+        <Separator className="mt-16" />
+        <footer className="flex flex-col items-start justify-between gap-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Prayag</p>
+          <p>Built with React, shadcn/ui and React Bits.</p>
+          <Button variant="ghost" size="sm" nativeButton={false} render={<a href="#top" />}>
+            Back to top
+            <ArrowUpIcon data-icon="inline-end" />
+          </Button>
+        </footer>
       </div>
     </section>
   )

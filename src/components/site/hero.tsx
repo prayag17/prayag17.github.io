@@ -22,7 +22,7 @@ export function Hero({ ready }: { ready: boolean }) {
   return (
     <section id="top" className="relative isolate overflow-hidden">
       {/* Fog: a slow dithered wave rising from the bottom, drawn over the portrait's lower half. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[30%] md:h-[58%] [mask-image:linear-gradient(to_top,#000_35%,transparent)]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[30%] md:h-[58%] [mask-image:linear-gradient(to_top,transparent,#000_22%,#000_45%,transparent)]">
         <Dither
           ditherMode="bayer"
           palette={MIST_PALETTE}
@@ -35,10 +35,10 @@ export function Hero({ ready }: { ready: boolean }) {
         />
       </div>
 
-      <div className="relative mx-auto grid min-h-svh max-w-6xl grid-cols-1 items-end gap-x-10 px-6 pt-28 sm:px-10 md:grid-cols-12">
+      <div className="relative mx-auto grid min-h-svh max-w-6xl grid-cols-1 gap-x-10 px-6 pt-28 sm:px-10 md:min-h-[min(100svh,60rem)] md:grid-cols-12">
         {ready && (
           <>
-            <div className="relative z-20 flex flex-col gap-8 pb-16 md:col-span-7 md:pb-24">
+            <div className="relative z-20 flex flex-col gap-8 pb-16 md:col-span-7 md:self-center md:pb-0">
               <motion.p {...rise(0.15)} className="text-sm text-muted-foreground">
                 Prayag — student developer, writing open source since 2019
               </motion.p>

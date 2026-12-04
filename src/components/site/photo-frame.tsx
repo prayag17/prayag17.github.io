@@ -12,7 +12,7 @@ export function PhotoFrame() {
       initial={{ opacity: 0, y: 60 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mx-auto w-full max-w-[24rem] md:ml-auto"
+      className="relative mx-auto w-full max-w-[24rem] [mask-image:linear-gradient(to_bottom,#000_55%,transparent_96%)] md:ml-auto"
     >
       <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-card ring-1 ring-border ring-inset md:aspect-[3/4]">
         {/* Soft teal glow behind the subject. */}

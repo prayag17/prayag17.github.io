@@ -1,16 +1,13 @@
 import { useCallback, useState } from "react"
 import { MotionConfig } from "motion/react"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { About } from "@/components/site/about"
 import { Contact } from "@/components/site/contact"
 import { Hackathons } from "@/components/site/hackathons"
 import { Header } from "@/components/site/header"
 import { Hero } from "@/components/site/hero"
-import { Journey } from "@/components/site/journey"
 import { Loader } from "@/components/site/loader"
-import { NavDock } from "@/components/site/nav-dock"
 import { Projects } from "@/components/site/projects"
-import { Stack } from "@/components/site/stack"
-import { Stats } from "@/components/site/stats"
 
 type Phase = "loading" | "revealing" | "done"
 
@@ -30,13 +27,10 @@ export function App() {
           <Hero ready={revealed} />
           {revealed && (
             <>
-              <Stats />
               <Projects />
               <Hackathons />
-              <Journey />
-              <Stack />
+              <About />
               <Contact />
-              <NavDock />
             </>
           )}
         </main>

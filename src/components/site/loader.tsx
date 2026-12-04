@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react"
 import { Logo } from "./logo"
 
-const DRAW_SECONDS = 2.4
+const DRAW_SECONDS = 2.6
 const OUTRO = { duration: 1, ease: [0.76, 0, 0.24, 1] as const }
 
 /**
@@ -27,7 +27,7 @@ export function Loader({ onReveal, onDone }: { onReveal: () => void; onDone: () 
     let cancelled = false
     document.documentElement.style.overflow = "hidden"
     const run = animate(progress, 100, {
-      duration: reduce ? 0.6 : DRAW_SECONDS + 0.5,
+      duration: reduce ? 0.6 : DRAW_SECONDS + 0.4,
       ease: [0.7, 0, 0.3, 1],
     })
 
@@ -76,15 +76,15 @@ export function Loader({ onReveal, onDone }: { onReveal: () => void; onDone: () 
       />
       <motion.div
         aria-hidden
-        className="dither-dots absolute inset-0 text-foreground/[0.07] [mask-image:radial-gradient(closest-side,#000,transparent)]"
+        className="dither-dots absolute inset-0 text-brand/[0.08] [mask-image:radial-gradient(closest-side,#000,transparent)]"
         initial={{ opacity: 0 }}
         animate={{ opacity: leaving ? 0 : 1 }}
         transition={{ duration: leaving ? 0.4 : 0.8 }}
       />
 
       <div className="relative flex w-[min(78vw,560px)] flex-col items-center gap-10">
-        <div ref={logoRef} className="w-full origin-top-left text-foreground">
-          <Logo draw delay={0.15} glyphDuration={0.95} stagger={0.24} onDrawn={() => setDrawn(true)} />
+        <div ref={logoRef} className="w-full origin-top-left">
+          <Logo draw delay={0.2} duration={DRAW_SECONDS} weight={70} gradient onDrawn={() => setDrawn(true)} />
         </div>
         <motion.div className="h-px w-40 overflow-hidden bg-border" animate={{ opacity: leaving ? 0 : 1 }} transition={{ duration: 0.2 }}>
           <motion.div className="h-full origin-left bg-brand" style={{ scaleX: barScale }} />

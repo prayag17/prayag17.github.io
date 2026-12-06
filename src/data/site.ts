@@ -158,6 +158,12 @@ export const hackathons = [
       "An agentic assistant for ISRO/SAC that routes satellite-image questions to fine-tuned models and answers in 22 Indian languages: 73.7% grounding accuracy on DIOR-RSVG, 83% change detection, 84.7% optical–SAR matching. The API runs on a self-hosted Raspberry Pi 5 with ARM64 builds from GitHub Actions.",
     tags: ["Python", "FastAPI", "PyTorch", "React", "Docker"],
     repo: "https://github.com/divyptl/SIH-2026",
+    shots: [
+      {
+        src: "/work/satquery-home.webp",
+        alt: "SatQuery AI: drop in one or two satellite images and ask a question in any of 22 Indian languages",
+      },
+    ],
   },
   {
     event: "AWS Workshop",

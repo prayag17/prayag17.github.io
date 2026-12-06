@@ -23,5 +23,5 @@ In the repo settings, set **Pages → Source** to **GitHub Actions** once.
 
 ## Credits
 
-- Signature logo: single-stroke letterforms from EMS Allure (SIL OFL 1.1, Evil Mad Scientist), smoothed and written out with Motion.
+- Signature logo: one continuous line drawn by hand as a centripetal Catmull-Rom spline (written as cubic Béziers) and animated with Motion.
 - `src/components/reactbits/`: components from React Bits (MIT + Commons Clause).

@@ -2,6 +2,7 @@ import { motion } from "motion/react"
 import { ArrowUpRightIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { hackathons } from "@/data/site"
+import { Gallery } from "./gallery"
 import { Section } from "./section"
 
 export function Hackathons() {
@@ -22,6 +23,7 @@ export function Hackathons() {
             </p>
             <h3 className="text-xl font-medium tracking-[-0.02em]">{h.title}</h3>
             <p className="flex-1 text-sm leading-relaxed text-pretty text-muted-foreground">{h.description}</p>
+            {h.shot && <Gallery title={h.title} shots={[h.shot]} coverClassName="aspect-[2/1] object-center opacity-85" />}
             <p className="text-xs text-muted-foreground">{h.tags.join(" · ")}</p>
             <Button
               variant="link"

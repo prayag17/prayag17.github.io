@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { Separator } from "@/components/ui/separator"
 import { projects, type Project } from "@/data/site"
+import { Gallery } from "./gallery"
 import { reveal, Section } from "./section"
 
 const stars = (n?: number) => (n ? (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n)) : null)
@@ -12,7 +13,7 @@ const stars = (n?: number) => (n ? (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : St
 function Featured({ project }: { project: Project }) {
   return (
     <motion.article {...reveal} className="flex flex-col gap-8">
-      <BlinkWindow />
+      {project.shots?.length ? <Gallery title={project.name} shots={project.shots} /> : null}
       <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
         <div className="flex flex-col gap-3">
           <div className="flex items-baseline gap-3">
@@ -36,48 +37,6 @@ function Featured({ project }: { project: Project }) {
         </Button>
       </div>
     </motion.article>
-  )
-}
-
-/** A quiet, abstract player window: poster shelf, a scrubber, mist behind. */
-function BlinkWindow() {
-  return (
-    <div aria-hidden className="relative aspect-[16/8] overflow-hidden rounded-xl bg-card ring-1 ring-border">
-      <div className="dither-dots absolute inset-0 text-brand/[0.13] [mask-image:radial-gradient(80%_70%_at_70%_20%,#000,transparent)]" />
-      <div className="absolute inset-x-0 top-0 flex items-center gap-1.5 px-4 py-3">
-        <span className="size-2.5 rounded-full bg-muted" />
-        <span className="size-2.5 rounded-full bg-muted" />
-        <span className="size-2.5 rounded-full bg-muted" />
-      </div>
-      <div className="absolute top-[22%] left-[6%] flex w-[44%] flex-col gap-2">
-        <div className="h-2.5 w-2/3 rounded-full bg-foreground/80" />
-        <div className="h-2 w-full rounded-full bg-muted" />
-        <div className="h-2 w-4/5 rounded-full bg-muted" />
-      </div>
-      <div className="absolute inset-x-[6%] bottom-[10%] flex flex-col gap-4">
-        <div className="flex gap-3">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <motion.div
-              key={i}
-              className="aspect-[2/3] flex-1 rounded-md bg-accent ring-1 ring-border"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 + i * 0.07, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            />
-          ))}
-        </div>
-        <div className="h-1 overflow-hidden rounded-full bg-muted">
-          <motion.div
-            className="h-full rounded-full bg-primary"
-            initial={{ width: "4%" }}
-            whileInView={{ width: "58%" }}
-            viewport={{ once: true }}
-            transition={{ duration: 2.6, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
-          />
-        </div>
-      </div>
-    </div>
   )
 }
 
@@ -111,7 +70,16 @@ function Row({ project, index }: { project: Project; index: number }) {
           </span>
         </HoverCardTrigger>
         <HoverCardContent side="top" align="start" className="w-80">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-3">
+            {project.shots?.[0] && (
+              <img
+                src={project.shots[0].src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/10] w-full rounded-md object-cover object-top ring-1 ring-border"
+              />
+            )}
             <p className="text-sm leading-relaxed text-pretty">{project.description}</p>
             <p className="text-xs text-muted-foreground">{project.tags.join(" · ")}</p>
           </div>
@@ -123,12 +91,14 @@ function Row({ project, index }: { project: Project; index: number }) {
 }
 
 export function Projects() {
-  const featured = projects.find((p) => p.featured)
+  const featured = projects.filter((p) => p.featured)
   const rest = projects.filter((p) => !p.featured)
   return (
     <Section id="work" label="Selected work" aside="2020 — now">
-      <div className="flex flex-col gap-16">
-        {featured && <Featured project={featured} />}
+      <div className="flex flex-col gap-24">
+        {featured.map((p) => (
+          <Featured key={p.name} project={p} />
+        ))}
         <div className="flex flex-col gap-2">
           <h3 className="text-sm text-muted-foreground">More projects</h3>
           <ul className="flex flex-col">

@@ -9,8 +9,8 @@ export const profile = {
   // set this to "/photo.jpg". Until then the hero shows a dithered placeholder.
   photo: null as string | null,
   // Fill these in to show them in the contact section. Leave empty to hide.
-  email: "",
-  linkedin: "",
+  email: "prayagprajapti.17@gmail.com",
+  linkedin: "https://www.linkedin.com/in/prayag-prajapati",
   x: "",
 }
 
@@ -142,7 +142,13 @@ export const hackathons = [
       "1 km-resolution air-quality forecasts for 502 grid cells at 24, 48 and 72 hours, from a LightGBM model, paired with GRAP-style civic advisories on a live MapLibre heatmap.",
     tags: ["LightGBM", "FastAPI", "MapLibre", "React"],
     repo: "https://github.com/prayag17/ET_AI_Hackathon_2026",
-    shot: { src: "/work/aqi-map.webp", alt: "Interpolated AQI for each 1 km cell of Ahmedabad, with sensor readings" },
+    shots: [
+      {
+        src: "/work/aqi-app.webp",
+        alt: "The forecast app: Ahmedabad's 1 km AQI grid on a dark map, with a cell's 72-hour forecast and a timeline scrubber",
+      },
+      { src: "/work/aqi-map.webp", alt: "Interpolated AQI for each 1 km cell of Ahmedabad, with sensor readings" },
+    ],
   },
   {
     event: "Smart India Hackathon",

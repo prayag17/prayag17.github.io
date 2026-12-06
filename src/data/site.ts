@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Prayag",
-  role: "CS student & open-source builder",
+  role: "ICT student at PDEU & open-source builder",
   github: "https://github.com/prayag17",
   githubHandle: "prayag17",
   // Put your photo at public/photo.jpg (an upper-body shot, roughly 4:5) and
@@ -54,8 +54,8 @@ export const projects: Project[] = [
     year: "2026",
     blurb: "Live stock market game",
     description:
-      "A live trading game for Bulls & Bears PDEU. Every player starts with ₹5,00,000 and trades a simulated market that ticks every second: long and short, market and limit orders, IPOs, news that moves prices and a live leaderboard for the auditorium screen. Three apps: the player app, an organiser panel and an Express + Socket.IO engine.",
-    tags: ["React", "TanStack", "Socket.IO", "Express", "PostgreSQL"],
+      "A live stock-market game for Bulls & Bears PDEU, where I led the build as Tech & IT Head and wrote the engine. 200+ players trade at once on one-second price ticks from a Geometric Brownian Motion model: market and limit orders, long and short with margin, IPOs and market-moving news. Settlement runs in PL/pgSQL with fixed lock ordering, so concurrent orders can't double-spend or deadlock.",
+    tags: ["TypeScript", "Express", "Socket.IO", "PostgreSQL", "PL/pgSQL", "React"],
     repo: "https://github.com/Bulls-Bears-PDEU/bazaarV8-frontend",
     featured: true,
     shots: [
@@ -145,11 +145,21 @@ export const hackathons = [
     shot: { src: "/work/aqi-map.webp", alt: "Interpolated AQI for each 1 km cell of Ahmedabad, with sensor readings" },
   },
   {
+    event: "Smart India Hackathon",
+    year: "2026",
+    title: "SatQuery AI",
+    description:
+      "An agentic assistant for ISRO/SAC that routes satellite-image questions to fine-tuned models and answers in 22 Indian languages: 73.7% grounding accuracy on DIOR-RSVG, 83% change detection, 84.7% optical–SAR matching. The API runs on a self-hosted Raspberry Pi 5 with ARM64 builds from GitHub Actions.",
+    tags: ["Python", "FastAPI", "PyTorch", "React", "Docker"],
+    repo: "https://github.com/divyptl/SIH-2026",
+  },
+  {
     event: "AWS Workshop",
     year: "2026",
-    title: "Workshop build",
-    description: "A TypeScript project built during the AWS workshop. Write-up coming soon.",
-    tags: ["TypeScript", "AWS"],
+    title: "Cloud infrastructure, in two days",
+    description:
+      "A two-day hands-on AWS workshop I designed and ran with Encode PDEU and the ACM Student Chapter, taking 80+ students from EC2 and S3 to Lambda, API Gateway and Cognito.",
+    tags: ["AWS", "EC2", "Lambda", "API Gateway", "Cognito"],
     repo: "https://github.com/prayag17/AWS_Workshop_2026",
   },
 ]
@@ -157,9 +167,14 @@ export const hackathons = [
 // The journey, newest first. Add education or work entries here.
 export const timeline = [
   { date: "Nov 2026", title: "TierwiseAgents & Ledgerline", body: "AI agent orchestration, and payments infrastructure done properly." },
-  { date: "2026", title: "BazaarV8", body: "A live stock market game for Bulls & Bears PDEU, built for a room full of traders." },
-  { date: "2026", title: "Hackathon season", body: "The Odoo Hackathon, the ET AI Hackathon and an AWS workshop, all in one year." },
+  { date: "Oct 2026", title: "SatQuery AI, Smart India Hackathon", body: "Satellite-image Q&A in 22 languages for ISRO/SAC." },
+  { date: "Mar 2026", title: "BazaarV8", body: "A live stock-market game for 200+ concurrent players, built for Bulls & Bears PDEU." },
+  { date: "2026", title: "Hackathon season", body: "The Odoo Hackathon and the ET AI Hackathon, plus a two-day AWS workshop for 80+ students." },
+  { date: "2025", title: "Technical Head, GDG & GfG PDEU", body: "Designed and ran workshops on AWS, GCP, the MERN stack and Docker." },
+  { date: "2025", title: "Tech & IT Head, Bulls and Bears", body: "Leading the tech for PDEU's finance club, and the BazaarV8 build." },
+  { date: "2024", title: "B.Tech ICT at PDEU", body: "Information and Communication Technology, class of 2028. CGPA 9.35." },
   { date: "Mar 2022", title: "Started Blink", body: "A desktop Jellyfin client that grew past a thousand stars." },
+  { date: "Feb 2022", title: "Home lab", body: "A Raspberry Pi 5 running 12 containers behind Nginx, reachable only over Tailscale." },
   { date: "Apr 2021", title: "Jellyfin-Icons", body: "Swappable icon styles for the Jellyfin web client." },
   { date: "Nov 2020", title: "JellyFlix", body: "Jellyfin, reimagined as Netflix, in pure CSS." },
   { date: "Sep 2020", title: "JellySkin", body: "The theme that started it all, now past a thousand stars." },
@@ -167,8 +182,12 @@ export const timeline = [
 ]
 
 export const tools = [
-  { group: "Languages", items: ["TypeScript", "Python", "Rust", "Java", "SCSS"] },
-  { group: "Interfaces", items: ["React", "Next.js", "Tauri", "Tailwind CSS", "shadcn/ui"] },
-  { group: "Backend & data", items: ["Node.js", "Fastify", "FastAPI", "PostgreSQL", "Prisma"] },
-  { group: "Also", items: ["Claude Code", "Ollama", "Docker", "Linux", "Jellyfin"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Java", "Python", "SQL", "C", "HTML/CSS", "SCSS", "Rust"] },
+  { group: "Frontend", items: ["React", "TanStack", "Next.js", "Tauri", "Tailwind CSS", "shadcn/ui", "Flet"] },
+  { group: "Backend", items: ["Node.js", "Express", "Fastify", "Socket.IO", "Django", "FastAPI"] },
+  { group: "Data", items: ["PostgreSQL", "PL/pgSQL", "MongoDB", "SQLite", "Prisma"] },
+  { group: "AWS", items: ["EC2", "S3", "Lambda", "API Gateway", "Cognito"] },
+  { group: "GCP", items: ["Cloud Run", "Compute Engine", "Cloud Storage"] },
+  { group: "Infrastructure", items: ["Docker", "CI/CD with GitHub Actions", "Nginx", "Tailscale", "Cloudflare", "Debian", "Git"] },
+  { group: "Also", items: ["PyTorch", "LightGBM", "Ollama", "Claude Code", "k6", "Jellyfin"] },
 ]

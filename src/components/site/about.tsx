@@ -14,8 +14,13 @@ export function About() {
           </p>
           <p>
             Since then I&apos;ve drifted toward the parts of software most people don&apos;t see: ledgers that can&apos;t
-            lose a cent, agents that know which model to ask, and hackathon builds that still work on Monday. I care
-            about calm interfaces and about getting the details right.
+            lose a cent, trading engines that hold up under 200 players at once, and hackathon builds that still work on
+            Monday. I care about calm interfaces and about getting the details right.
+          </p>
+          <p>
+            I&apos;m studying Information and Communication Technology at PDEU, where I&apos;m Technical Head of the
+            Google Developer Group and GeeksforGeeks chapters and Tech &amp; IT Head of Bulls and Bears. I like teaching
+            what I learn: so far that&apos;s been workshops on AWS, GCP, the MERN stack and Docker.
           </p>
         </motion.div>
 

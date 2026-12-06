@@ -7,8 +7,8 @@ import { Section } from "./section"
 
 export function Hackathons() {
   return (
-    <Section id="hackathons" label="Hackathons" aside="Built against the clock in 2026">
-      <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-0">
+    <Section id="hackathons" label="Hackathons" aside="Built against the clock, and taught">
+      <ol className="grid gap-x-10 gap-y-14 sm:grid-cols-2">
         {hackathons.map((h, i) => (
           <motion.li
             key={h.event}
@@ -16,7 +16,7 @@ export function Hackathons() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-3 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0"
+            className="flex flex-col gap-3 border-t pt-6"
           >
             <p className="text-sm text-brand">
               {h.event} ’{h.year.slice(2)}

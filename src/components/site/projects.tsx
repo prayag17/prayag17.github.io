@@ -59,7 +59,7 @@ function BlinkWindow() {
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <motion.div
               key={i}
-              className="aspect-[2/3] flex-1 rounded-md bg-gradient-to-b from-accent to-secondary ring-1 ring-border"
+              className="aspect-[2/3] flex-1 rounded-md bg-accent ring-1 ring-border"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -69,7 +69,7 @@ function BlinkWindow() {
         </div>
         <div className="h-1 overflow-hidden rounded-full bg-muted">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-[var(--mist-1)] to-[var(--mist-3)]"
+            className="h-full rounded-full bg-primary"
             initial={{ width: "4%" }}
             whileInView={{ width: "58%" }}
             viewport={{ once: true }}

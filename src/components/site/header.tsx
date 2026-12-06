@@ -35,8 +35,8 @@ export function Header({ revealed, settled }: { revealed: boolean; settled: bool
           onMouseEnter={() => settled && setTake((t) => t + 1)}
         >
           {/* The loader flies its signature into this slot, then this one takes over. */}
-          <div id="header-logo" className="w-24 sm:w-28" style={{ opacity: settled ? 1 : 0 }}>
-            <Logo key={take} draw={take > 0} duration={1.4} weight={70} gradient />
+          <div id="header-logo" className="w-24 text-primary sm:w-28" style={{ opacity: settled ? 1 : 0 }}>
+            <Logo key={take} draw={take > 0} duration={1.4} weight={70} />
           </div>
         </a>
 

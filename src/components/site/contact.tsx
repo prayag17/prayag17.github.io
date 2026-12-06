@@ -69,8 +69,8 @@ export function Contact() {
         </div>
 
         {/* The sign-off: the signature writes itself, large, when you reach it. */}
-        <div ref={signRef} className="mx-auto mt-24 w-full max-w-3xl md:mt-32">
-          {inView && <Logo draw duration={2.6} weight={52} gradient />}
+        <div ref={signRef} className="mx-auto mt-24 w-full max-w-3xl text-primary md:mt-32">
+          {inView && <Logo draw duration={2.6} weight={52} />}
           {!inView && <div className="aspect-[3044/1198]" />}
         </div>
 

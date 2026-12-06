@@ -83,8 +83,8 @@ export function Loader({ onReveal, onDone }: { onReveal: () => void; onDone: () 
       />
 
       <div className="relative flex w-[min(78vw,560px)] flex-col items-center gap-10">
-        <div ref={logoRef} className="w-full origin-top-left">
-          <Logo draw delay={0.2} duration={DRAW_SECONDS} weight={70} gradient onDrawn={() => setDrawn(true)} />
+        <div ref={logoRef} className="w-full origin-top-left text-primary">
+          <Logo draw delay={0.2} duration={DRAW_SECONDS} weight={70} onDrawn={() => setDrawn(true)} />
         </div>
         <motion.div className="h-px w-40 overflow-hidden bg-border" animate={{ opacity: leaving ? 0 : 1 }} transition={{ duration: 0.2 }}>
           <motion.div className="h-full origin-left bg-brand" style={{ scaleX: barScale }} />
